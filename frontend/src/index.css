@@ -1,0 +1,233 @@
+:root {
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  /* Cleaner, modern font */
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #334155;
+  /* Slate-700 */
+  background-color: #f8fafc;
+  /* Slate-50 */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Import Font if possible, otherwise rely on system stack defaulting to Inter/San-serif */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #eef2ff, #f8fafc);
+  /* Subtle gradient */
+  display: flex;
+  place-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+#root {
+  width: 100%;
+  max-width: 1000px;
+  /* constrained width for readability */
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Clean Card with "Float" effect */
+.glass-card {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 32px;
+  /* Softer corners */
+  padding: 4rem;
+  /* More whitespace */
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.02),
+    0 20px 25px -5px rgba(0, 0, 0, 0.05),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+  /* Crisp border */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Form inputs - Minimalist */
+input,
+select {
+  width: 100%;
+  padding: 16px 20px;
+  margin: 8px 0;
+  background: #f1f5f9;
+  /* Slate-100 */
+  border: 2px solid transparent;
+  border-radius: 16px;
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:hover,
+select:hover {
+  background: #e2e8f0;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Labels */
+label {
+  display: block;
+  text-align: left;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-top: 1.5rem;
+  margin-left: 4px;
+  font-weight: 700;
+}
+
+/* Custom Checkbox Containers */
+.checkbox-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.checkbox-card {
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #475569;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.checkbox-card:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.checkbox-card.active {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* Hidden native checkbox */
+.checkbox-card input {
+  display: none;
+}
+
+/* Buttons */
+.primary-btn {
+  background: #111827;
+  /* Near black for high contrast/luxury */
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 1.2rem 2rem;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  margin-top: 3rem;
+  letter-spacing: 0.5px;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+  background: #000;
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* Typography */
+.title {
+  font-size: 3.5rem;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 4rem;
+  font-size: 1.25rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Layout */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  text-align: left;
+}
+
+/* Section Dividers */
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: #f1f5f9;
+  border-radius: 2px;
+}
+
+/* Result Styles */
+.result-card {
+  text-align: left;
+}
+
+.result-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #e0f2fe;
+  color: #0284c7;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
